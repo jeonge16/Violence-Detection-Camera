@@ -1,0 +1,15 @@
+{
+  "name": "python_html",
+  "version": "1.0.0",
+  "description": "",
+  "main": "project.js",
+   "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "child-process": "^1.0.2"
+  }
+}

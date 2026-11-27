@@ -1,0 +1,74 @@
+"""
+import cv2
+import time
+import os
+
+cap = cv2.VideoCapture(0)
+cap.set(3, 720) # 윈도우 크기
+cap.set(4, 1080)
+fc = 20.0
+codec = cv2.VideoWriter_fourcc('D', 'I', 'V', 'X')
+count = 99
+
+while(cap.isOpened()):
+    
+    if count != time.strftime('%H',time.localtime(time.time())): # 시간이 바뀌면 영상파일을 새로 만든다. (시간으로 감지)
+        
+        count = time.strftime('%H',time.localtime(time.time()))
+        print('시간 변경 감지')
+        
+        out = cv2.VideoWriter(time.strftime('%Y-%m-%d %H:%M',time.localtime(time.time()))+'.avi', codec, fc, (int(cap.get(3)), int(cap.get(4))))
+        print('파일 생성:',time.strftime('%Y-%m-%d %H:%M',time.localtime(time.time()))+'.avi')
+
+    ret, frame = cap.read()
+    #frame = cv2.flip(frame,1) # 화면 반전 0: 상하, 1: 좌우
+    # 시간 텍스트 출력
+    cv2.putText(frame, text=time.strftime('%Y-%m-%d %H:%M:%S',time.localtime(time.time())), org=(30, 450), fontFace=cv2.FONT_HERSHEY_SIMPLEX, fontScale=1, color=(0,255,0), thickness=2)
+    
+    if ret==True:
+        cv2.imshow('Record&Save', frame)
+        out.write(frame)
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
+    else:
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+"""
+
+import datetime as dt
+import time
+import cv2
+
+capture = cv2.VideoCapture(1)
+fourcc = cv2.VideoWriter_fourcc('D', 'I', 'V', 'X')
+record = False
+count=dt.datetime.now().hour-1
+
+
+while True:
+    ret, frame = capture.read()
+    if count != dt.datetime.now().hour:
+        count=dt.datetime.now().hour
+        print('시간 변경 감지')
+        
+
+        print('파일 생성:',time.strftime('%Y-%m-%d %H:%M',time.localtime(time.time()))+'.avi')
+        now = dt.datetime.now().strftime("%d_%H-%M-%S")
+        video = cv2.VideoWriter("C:\\Users\\LG\\Downloads\\Violence-Detection-Keras\\Test\\Test1" + str(now) + ".avi", fourcc, 20.0, (frame.shape[1], frame.shape[0]))
+        
+    
+    cv2.putText(frame, text=time.strftime('%Y-%m-%d %H:%M:%S',time.localtime(time.time())), org=(30, 450), fontFace=cv2.FONT_HERSHEY_SIMPLEX, fontScale=1, color=(0,255,0), thickness=2)
+    
+
+   
+    if ret==True:
+        cv2.imshow("VideoFrame", frame)
+        video.write(frame)
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
+    else: break
+
+capture.release()
+cv2.destroyAllWindows()
